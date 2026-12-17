@@ -1,0 +1,14 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: full-tuning-vs-adapters-ingress
+  namespace: full-tuning-vs-adapters
+spec:
+  podSelector:
+    matchLabels: {app.kubernetes.io/name: full-tuning-vs-adapters}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: gateway}
+      ports: [{port: 8080}]

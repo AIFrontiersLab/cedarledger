@@ -1,0 +1,9 @@
+services:
+  full-tuning-vs-adapters:
+    build: .
+    ports: ["8080:8080"]
+    environment:
+      FULL_TUNING_VS_ADAPTERS_CONFIG: /app/config/development.toml
+      FULL_TUNING_VS_ADAPTERS_HTTP__HOST: 0.0.0.0
+    volumes:
+      - ./var:/app/var

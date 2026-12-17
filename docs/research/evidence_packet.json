@@ -1,0 +1,18 @@
+{
+  "concept_id": 13,
+  "concept_name": "Full Tuning vs. Adapters",
+  "disagreements": [],
+  "evidence": [
+    {
+      "claims": [
+        "LoRA keeps pretrained weights fixed and trains low-rank matrices in transformer layers."
+      ],
+      "id": "hu-2021-lora",
+      "summary": "Hu et al. describe how LoRA reduces the number of parameters updated during adaptation.",
+      "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+      "url": "https://arxiv.org/abs/2106.09685"
+    }
+  ],
+  "notes": "Attribute published findings to their authors. Local measurements are unavailable.",
+  "scope": "references"
+}

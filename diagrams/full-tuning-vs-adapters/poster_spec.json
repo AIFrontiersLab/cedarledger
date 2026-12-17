@@ -1,0 +1,63 @@
+{
+  "boxes": [
+    {
+      "detail": "The original pre-trained LLM weights are loaded in inference mode (no gradients computed).",
+      "id": "b1",
+      "label": "Frozen Base Model"
+    },
+    {
+      "detail": "Low-rank matrices (A and B) are inserted into the attention and/or feed-forward layers. Only these matrices are updated during backpropagation.",
+      "id": "b2",
+      "label": "LoRA Modules"
+    },
+    {
+      "detail": "Standard fine-tuning loop where gradients are computed only for LoRA parameters. The base model remains static.",
+      "id": "b3",
+      "label": "Training Loop"
+    },
+    {
+      "detail": "Dataset prepared for tasks such as sentiment analysis or classification.",
+      "id": "b4",
+      "label": "Task-specific Dataset"
+    },
+    {
+      "detail": "Standard optimizer (e.g., AdamW) used for training LoRA adapters.",
+      "id": "b5",
+      "label": "Optimizer"
+    },
+    {
+      "detail": "Merge LoRA weights with base model for inference or keep separate for modular deployment.",
+      "id": "b6",
+      "label": "Inference"
+    }
+  ],
+  "flows": [
+    {
+      "from": "b1",
+      "label": "1. Apply LoRA Configuration",
+      "to": "b2"
+    },
+    {
+      "from": "b2",
+      "label": "2. Insert LoRA into Model",
+      "to": "b3"
+    },
+    {
+      "from": "b4",
+      "label": "3. Prepare Dataset",
+      "to": "b3"
+    },
+    {
+      "from": "b3",
+      "label": "4. Train LoRA Adapters",
+      "to": "b5"
+    },
+    {
+      "from": "b5",
+      "label": "5. Evaluate and Deploy",
+      "to": "b6"
+    }
+  ],
+  "subtitle": "One concept. Three AI perspectives. One tested architecture.",
+  "title": "Full Tuning vs. Adapters"
+}

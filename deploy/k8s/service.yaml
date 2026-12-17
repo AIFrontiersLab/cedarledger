@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: full-tuning-vs-adapters
+  namespace: full-tuning-vs-adapters
+spec:
+  selector: {app.kubernetes.io/name: full-tuning-vs-adapters}
+  ports: [{port: 80, targetPort: 8080}]

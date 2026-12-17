@@ -1,0 +1,29 @@
+flowchart LR
+  b1["Frozen Base Model"]
+  b2["LoRA Modules"]
+  b3["Training Loop"]
+  b4["Task-specific Dataset"]
+  b5["Optimizer"]
+  b6["Inference"]
+  b1 -->|1. Apply LoRA Configuration| b2
+  b2 -->|2. Insert LoRA into Model| b3
+  b4 -->|3. Prepare Dataset| b3
+  b3 -->|4. Train LoRA Adapters| b5
+  b5 -->|5. Evaluate and Deploy| b6
+
+flowchart TB
+  subgraph happy [Happy path]
+    h_b1["Frozen Base Model"]
+    h_b2["LoRA Modules"]
+    h_b3["Training Loop"]
+    h_b4["Task-specific Dataset"]
+    h_b5["Optimizer"]
+    h_b6["Inference"]
+    h_b1 --> h_b2
+    h_b2 --> h_b3
+    h_b3 --> h_b4
+    h_b4 --> h_b5
+    h_b5 --> h_b6
+  end
+  fail["Failure / abstain"]
+  h_b6 -.-> fail

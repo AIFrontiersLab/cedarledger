@@ -1,0 +1,58 @@
+{
+  "checks": [
+    {
+      "check": "pytest",
+      "detail": "edition tests",
+      "ok": true
+    },
+    {
+      "check": "readme_present",
+      "detail": "edition README",
+      "ok": true
+    },
+    {
+      "check": "pipeline_present",
+      "detail": "pipeline module",
+      "ok": true
+    },
+    {
+      "check": "no_infra_leak",
+      "detail": "clean",
+      "ok": true
+    },
+    {
+      "check": "project_scale",
+      "detail": "299 generated files",
+      "ok": true
+    },
+    {
+      "check": "evidence_packet",
+      "detail": "1 external references",
+      "ok": true
+    },
+    {
+      "check": "architecture_boxes",
+      "detail": "6 boxes",
+      "ok": true
+    },
+    {
+      "check": "peer_review_disclosed",
+      "detail": "independently reviewed",
+      "ok": true
+    },
+    {
+      "check": "post_technical_signal",
+      "detail": "linkedin technical cues",
+      "ok": false
+    }
+  ],
+  "concept_id": 13,
+  "edition": "full-tuning-vs-adapters",
+  "ok": false,
+  "pytest": {
+    "ok": true,
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "..........................ss............................................ [ 28%]\n........................................................................ [ 56%]\n........................................................................ [ 84%]\n.........................................                                [100%]\n"
+  }
+}
